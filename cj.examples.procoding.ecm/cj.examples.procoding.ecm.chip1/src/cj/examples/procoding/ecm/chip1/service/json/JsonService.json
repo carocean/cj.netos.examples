@@ -1,0 +1,17 @@
+{
+  "description":"演示json服务构建",
+  "serviceId":"jsonService",
+  "class":"",
+  "scope":"singleon",
+  "isExoteric": true,
+  "properties":[
+    {
+      "name":"text",
+      "value":"My name is Andrew"
+    },{
+      "name":"simpleService8",
+      "refByName":"simpleService8"
+    }
+  ],
+  "methods":[]
+}

@@ -9,6 +9,10 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/cj.examples.procoding.ecm" />
+            <option value="$PROJECT_DIR$/cj.examples.procoding.ecm/cj.examples.procoding.ecm.chip1" />
+            <option value="$PROJECT_DIR$/cj.examples.procoding.ecm/cj.examples.procoding.ecm.chip2" />
+            <option value="$PROJECT_DIR$/cj.examples.procoding.ecm/cj.examples.procoding.ecm.test" />
             <option value="$PROJECT_DIR$/cj.netos.examples.helloworld.ecm" />
             <option value="$PROJECT_DIR$/cj.netos.examples.helloworld.ecm.starter" />
             <option value="$PROJECT_DIR$/cj.netos.examples.helloworld.website" />

@@ -1,1 +1,2 @@
 include "cj.netos.examples.helloworld.ecm","cj.netos.examples.helloworld.ecm.starter","cj.netos.examples.helloworld.xxx.openports","cj.netos.examples.helloworld.xxx.program","cj.netos.examples.helloworld.website"
+include "cj.examples.procoding.ecm:cj.examples.procoding.ecm.chip1","cj.examples.procoding.ecm:cj.examples.procoding.ecm.chip2","cj.examples.procoding.ecm:cj.examples.procoding.ecm.test"

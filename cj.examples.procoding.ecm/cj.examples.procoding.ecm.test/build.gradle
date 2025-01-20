@@ -1,0 +1,32 @@
+sourceSets { 
+	 main { 
+	 	java{
+	 		srcDir "$projectDir/src"
+	 	}
+	 	resources{
+		 	srcDir "$projectDir/site-src"
+		 }
+	 } 
+ 	}
+ 	sourceCompatibility = 1.8
+    targetCompatibility = 1.8
+ 	tasks.withType(JavaCompile) {  
+        options.encoding = "UTF-8"  
+    } 
+ repositories { 
+ }
+
+dependencies {
+    implementation 'junit:junit:4.13.1'
+    implementation group:'log4j', name:'log4j',version:'1.2.17'
+}
+
+ task releaseToOutputs(type: Copy) {
+ dependsOn "build"
+ from 'build/libs/'
+ into '../outputs'
+ include '**/*.jar'
+ }
+ task release(type:Copy){
+  dependsOn "releaseToOutputs"
+ }

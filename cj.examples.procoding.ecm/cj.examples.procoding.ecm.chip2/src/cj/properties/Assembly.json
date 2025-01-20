@@ -1,0 +1,60 @@
+// The `assemblyResource` configures the web resource structure. In the assembly jar, `site` is the root of the site.
+// When configuring the source project structure, `site` must be under the resource directory.
+// The resource directory can have any name, as it will not be included in the jar during packaging.
+// Therefore, the name specified for `site` is the actual resource root.
+
+// `jss.searchMode=link,inner,both` represents the resource search modes: external linked resources, inside the jar, or both.
+// The default is both. When both are specified, it first searches for external resources, then inside the jar.
+// If there are duplicate names, the external resource takes precedence, and the internal resource is ignored.
+
+// `switchfilter` is used to intercept Java services in JSS.
+// Since it matches service request IDs, it can impact performance.
+// `switchfilter=on` enables it, while `switchfilter=off` disables it.
+
+// The `runtimeHome` property in the JSS configuration specifies the root directory for JSS runtime searches.
+// If not specified, the system default is used, located at: `/work/modulename`.
+{
+	entryPoint : {
+		plugins:[
+		],
+		activators : [
+		]
+	},
+	assemblyInfo : {
+		assemblyTitle : "ProCoding-Chip2",
+		assemblyIcon : "favicon.ico",
+		assemblyResource:"site=/site;http.root=$(site)/web;http.jss=$(site)/jss/http;ws.jss=$(site)/jss/ws",
+		assemblyDescription : "helloworld",
+		assemblyConfiguration : "",
+		assemblyCompany : "cj工作室",
+		assemblyProduct : "cj.examples.procoding.ecm.chip2",
+		assemblyCopyright : "Copyright   2011",
+		assemblyTrademark : "",
+		assemblyCulture : "",
+		guid : "B769018D-D5A0-4174-A87F-F2D8A89EAB7D",
+		assemblyVersion : "1.0.0.0",
+		assemblyFileVersion : "1.0.0.0"
+	},
+	global:{
+		default:"zh_CN",
+		desc:"如果系统环境要求各芯片采用的语言本芯片没有，则芯片可采用默认语言"
+		},
+	serviceContainer : {
+		name : "netContainer",
+		switchFilter:"off",
+		monitor: '',
+		jss:[{
+			module:"chipJSS",
+			package:"cj.examples.procoding.ecm.chip2.jss",
+			unzip:"true",
+			searchMode:"link",
+			extName:".jss.js"
+		}],
+		scans : [{
+					package : "cj.examples.procoding.ecm.chip2",
+					extName : ".class|.json|.xml",
+					exoterical:"true"
+				}]
+
+	}
+}

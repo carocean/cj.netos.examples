@@ -1,0 +1,47 @@
+package cj.examples.procoding.ecm.test.chip1;
+
+import cj.studio.ecm.Assembly;
+import cj.studio.ecm.CJSystem;
+import cj.studio.ecm.IAssembly;
+import cj.studio.ecm.adapter.AdapterFactory;
+import cj.studio.ecm.adapter.IActuator;
+import cj.studio.ecm.adapter.IAdaptable;
+import cj.studio.ecm.adapter.IObjectSetter;
+import org.junit.Test;
+
+import java.io.File;
+
+public class TestJssService {
+    static String chip1JarFile;
+    static String chip2JarFile;
+
+    static {
+        chip1JarFile = new File(System.getProperty("user.dir")).getParent() + "/outputs/cj.examples.procoding.ecm.chip1-1.0.0.jar";
+        chip2JarFile = new File(System.getProperty("user.dir")).getParent() + "/outputs/cj.examples.procoding.ecm.chip2-1.0.0.jar";
+    }
+
+    @Test
+    public void testSayHello() {
+        IAssembly assembly1 = Assembly.loadAssembly(chip1JarFile);
+        assembly1.start();
+        IAdaptable adaptable = (IAdaptable) assembly1.workbin().part("javaService1");
+        IActuator actuator = adaptable.getAdapter(IActuator.class);
+        String v = (String) actuator.exeCommand("sayHello", "Andrew");
+        CJSystem.logging().info(String.format("This is the return result of invoking a JSS service in Java: '%s'", v));
+        assembly1.stop();
+    }
+
+    @Test
+    public void testSayHello2() {
+        IAssembly assembly1 = Assembly.loadAssembly(chip1JarFile);
+        assembly1.start();
+        IAdaptable adaptable = (IAdaptable) assembly1.workbin().part("javaService1");
+        IObjectSetter objectSetter = adaptable.getAdapter(IObjectSetter.class);
+        Object javaService2 = objectSetter.get("javaService2");
+//        IAdaptable proxy = AdapterFactory.createAdaptable(javaService2);
+        IActuator actuator = ((IAdaptable)javaService2).getAdapter(IActuator.class);
+        String v = (String) actuator.exeCommand("hello", "Andrew");
+        CJSystem.logging().info(String.format("This is the result returned from calling the JavaService2.hello method: '%s'", v));
+        assembly1.stop();
+    }
+}

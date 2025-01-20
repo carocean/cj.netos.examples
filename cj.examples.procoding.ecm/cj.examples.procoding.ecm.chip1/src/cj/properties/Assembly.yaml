@@ -1,0 +1,55 @@
+assemblyInfo:
+  assemblyTitle: ProCoding-Chip1
+  assemblyResource:
+  assemblyDescription: Produced by CJ Studio, manufactured by the LNS platform
+  assemblyConfiguration:
+  assemblyCompany: CJ Studio
+  assemblyProduct: cj.examples.procoding.ecm.chip1
+  assemblyCopyright: Copyright 2011
+  assemblyTrademark:
+  assemblyCulture:
+  guid: 94374B43-0153-450B-8B9A-D1550F3E245E
+  assemblyVersion: 1.0.0.0
+  assemblyFileVersion: 1.0.0.0
+  assemblyIcon:
+  assemblyDeveloperHome:
+entryPoint:
+  plugins:
+  activators:
+    - name: chipActivator
+      class: cj.examples.procoding.ecm.chip1.ChipActivator
+      parameters:
+        name: Andrew
+        age: "49"
+global:
+  default: zh_CN
+  desc: If the system environment requires a language not supported by this chip, the chip can use the default language
+serviceContainer:
+  name: netContainer
+  # switchfilter is used to intercept Java services in JSS. Since it needs to match the service request ID, it impacts performance.
+  # switchfilter=on enables it, and switchfilter=off disables it.
+  switchFilter: on
+  # If there is only one monitor, the monitor attribute can be used.
+  monitors: cj.examples.procoding.ecm.chip1.ServiceContainerMonitor
+  jss:
+    - module: chipJSS
+      package: cj.examples.procoding.ecm.chip1.jss
+      unzip: true
+      # The runtimeHome attribute in the JSS configuration specifies the root directory for JSS runtime searches.
+      # If not specified, the system default (/work/modulename) is used.
+      runtimeHome:
+      # jss.searchMode=link,inner,both indicates resources linked to external resources, within the JAR, or both.
+      # The default is both. When both are selected, external resources are searched first, followed by package-internal resources.
+      # If there are name conflicts, external resources take precedence, and internal resources are ignored.
+      searchMode: link
+      extName: .jss.js
+  scans:
+    - package: cj.examples.procoding.ecm.chip1.service
+      extName: .class|.json|.xml
+      exoterical: true
+    - package: cj.examples.procoding.ecm.chip1.aop
+      extName: .class|.json|.xml
+      exoterical: true
+    - package: cj.examples.procoding.ecm.chip1.extension
+      extName: .class|.json|.xml
+      exoterical: true

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<service id="xmlService" class="" scope="singleon">
+    <!-- Service Properties -->
+    <property name="text">
+        <!-- Value Description -->
+        <value parser="">Andrew</value>
+    </property>
+    <property name="simpleService8">
+        <!-- Reference Description -->
+        <ref byName="simpleService8">
+        </ref>
+    </property>
+</service>

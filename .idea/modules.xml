@@ -2,6 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/cj.examples.procoding.appsite/cj.examples.advancedprogramming.appsite.iml" filepath="$PROJECT_DIR$/cj.examples.procoding.appsite/cj.examples.advancedprogramming.appsite.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cj.examples.procoding.openports/cj.examples.advancedprogramming.openports.iml" filepath="$PROJECT_DIR$/cj.examples.procoding.openports/cj.examples.advancedprogramming.openports.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/cj.netos.examples.helloworld.website/cj.netos.examples.cj.netos.examples.helloworld.website.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cj.netos.examples.helloworld.website/cj.netos.examples.cj.netos.examples.helloworld.website.main.iml" />
     </modules>
   </component>
