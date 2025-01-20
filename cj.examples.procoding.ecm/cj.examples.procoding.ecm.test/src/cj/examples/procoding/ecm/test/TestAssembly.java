@@ -1,4 +1,4 @@
-package cj.examples.procoding.ecm.test.chip1;
+package cj.examples.procoding.ecm.test;
 
 import cj.studio.ecm.*;
 import cj.studio.ecm.adapter.IActuator;
@@ -26,6 +26,16 @@ public class TestAssembly {
         assembly1.start();
 
         IAssembly assembly2 = Assembly.loadAssembly(chip2JarFile);
+        /*
+         * Since MyExotericalOnChip2Service in chip2 depends on the open type IMyExotericalType from chip1,
+         * it will fail to find the type unless assembly2 explicitly specifies a dependency on assembly1
+         * using assembly2.dependency(assembly1).
+         *
+         * This means that if chip2 is launched independently, the type will not be found. It must depend on chip1.
+         *
+         * Therefore, if there is no type dependency on chip1, directly using services from the parent chip1 is fine.
+         */
+        assembly2.dependency(assembly1);
         assembly2.parent(assembly1);
         assembly2.start();
 
@@ -35,10 +45,17 @@ public class TestAssembly {
 
     @Test
     public void testIOCByServiceProvider() {
+        IAssembly assembly1 = Assembly.loadAssembly(chip1JarFile);
+        assembly1.start();
         /*
          * Demonstrates referencing services provided by an external service provider within this assembly, such as externalService.
          */
         IAssembly assembly2 = Assembly.loadAssembly(chip2JarFile);
+        /*
+         * Since chip2 has services that depend on open types from chip1,
+         * assembly2 must establish a dependency on chip1 before starting.
+         */
+        assembly2.dependency(assembly1);
         assembly2.parent(new IServiceProvider() {
             @Override
             public <T> ServiceCollection<T> getServices(Class<T> serviceClazz) {

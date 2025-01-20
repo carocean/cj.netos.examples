@@ -62,4 +62,9 @@ public class SimpleService1 {
     public ServiceCollection<?> searchISimpleService2ByAnnotation() {
         return site.getServices(MyAnnotation.class);
     }
+
+
+    public String getTextFromPlugin() {
+       return (String) site.getService("myPlugin.text");
+    }
 }

@@ -1,31 +1,32 @@
-sourceSets { 
-	 main { 
-	 	java{
-	 		srcDir "$projectDir/src"
-	 	}
-	 	resources{
-		 	srcDir "$projectDir/site-src"
-		 }
-	 } 
- 	}
- 	sourceCompatibility = 1.8
-    targetCompatibility = 1.8
- 	tasks.withType(JavaCompile) {  
-        options.encoding = "UTF-8"  
-    } 
- repositories { 
- }
+sourceSets {
+    main {
+        java {
+            srcDir "$projectDir/src"
+        }
+        resources {
+            srcDir "$projectDir/site-src"
+        }
+    }
+}
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+tasks.withType(JavaCompile) {
+    options.encoding = "UTF-8"
+}
+repositories {
+}
 
 dependencies {
     compile project(":cj.examples.procoding.ecm:cj.examples.procoding.ecm.chip1")
+    compile fileTree('src/cj/refembeds')
 }
 
- task releaseToOutputs(type: Copy) {
- dependsOn "build"
- from 'build/libs/'
- into '../outputs'
- include '**/*.jar'
- }
- task release(type:Copy){
-  dependsOn "releaseToOutputs"
- }
+task releaseToOutputs(type: Copy) {
+    dependsOn "build"
+    from 'build/libs/'
+    into '../outputs'
+    include '**/*.jar'
+}
+task release(type: Copy) {
+    dependsOn "releaseToOutputs"
+}

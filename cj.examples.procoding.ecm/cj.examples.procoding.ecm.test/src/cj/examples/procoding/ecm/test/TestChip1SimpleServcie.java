@@ -1,4 +1,4 @@
-package cj.examples.procoding.ecm.test.chip1;
+package cj.examples.procoding.ecm.test;
 
 import cj.studio.ecm.Assembly;
 import cj.studio.ecm.CJSystem;
@@ -68,6 +68,18 @@ public class TestChip1SimpleServcie {
         Object value = actuator.exeCommand("getAndSetRuntimeService");
         // Please set a breakpoint here to debug and check if the simpleService3 property in the service2 instance has been injected.
         CJSystem.logging().info(String.format("Demonstrating setting and retrieving a runtime service, here is the returned result: %s", value));
+        assembly.stop();
+
+    }
+    @Test
+    public void testGetTextFromPlugin() {
+        IAssembly assembly = Assembly.loadAssembly(chipJarFile);
+        assembly.start();
+        IAdaptable adaptable = (IAdaptable) assembly.workbin().part("simpleService1");
+        IActuator actuator = adaptable.getAdapter(IActuator.class);
+        Object value = actuator.exeCommand("getTextFromPlugin");
+        // Please set a breakpoint here to debug and check if the simpleService3 property in the service2 instance has been injected.
+        CJSystem.logging().info(String.format("This is the value of the 'text' service provided by the plugin: %s", value));
         assembly.stop();
 
     }

@@ -7,6 +7,6 @@ import cj.studio.ecm.annotation.CjService;
 public class JavaService2 implements IJavaService2 {
     @Override
     public String hello(String name) {
-        return "Hello " + name;
+        return "javaService2 Hello " + name;
     }
 }

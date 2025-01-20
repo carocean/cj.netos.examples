@@ -1,12 +1,9 @@
-package cj.examples.procoding.ecm.test.chip1;
+package cj.examples.procoding.ecm.test;
 
 import cj.studio.ecm.Assembly;
 import cj.studio.ecm.CJSystem;
 import cj.studio.ecm.IAssembly;
-import cj.studio.ecm.adapter.AdapterFactory;
-import cj.studio.ecm.adapter.IActuator;
-import cj.studio.ecm.adapter.IAdaptable;
-import cj.studio.ecm.adapter.IObjectSetter;
+import cj.studio.ecm.adapter.*;
 import org.junit.Test;
 
 import java.io.File;
@@ -35,12 +32,9 @@ public class TestJssService {
     public void testSayHello2() {
         IAssembly assembly1 = Assembly.loadAssembly(chip1JarFile);
         assembly1.start();
-        IAdaptable adaptable = (IAdaptable) assembly1.workbin().part("javaService1");
-        IObjectSetter objectSetter = adaptable.getAdapter(IObjectSetter.class);
-        Object javaService2 = objectSetter.get("javaService2");
-//        IAdaptable proxy = AdapterFactory.createAdaptable(javaService2);
-        IActuator actuator = ((IAdaptable)javaService2).getAdapter(IActuator.class);
-        String v = (String) actuator.exeCommand("hello", "Andrew");
+        IAdaptable adaptable = (IAdaptable) assembly1.workbin().part("javaService3");
+        IActuator actuator = adaptable.getAdapter(IActuator.class);
+        String v = (String) actuator.exeCommand("sayHello", "Andrew");
         CJSystem.logging().info(String.format("This is the result returned from calling the JavaService2.hello method: '%s'", v));
         assembly1.stop();
     }

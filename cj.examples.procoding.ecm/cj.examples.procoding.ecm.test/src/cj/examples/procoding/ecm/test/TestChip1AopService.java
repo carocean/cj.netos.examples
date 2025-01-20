@@ -1,4 +1,4 @@
-package cj.examples.procoding.ecm.test.chip1;
+package cj.examples.procoding.ecm.test;
 
 import cj.studio.ecm.Assembly;
 import cj.studio.ecm.CJSystem;

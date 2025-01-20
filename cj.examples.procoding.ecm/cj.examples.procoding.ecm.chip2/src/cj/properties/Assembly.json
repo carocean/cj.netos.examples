@@ -14,47 +14,55 @@
 // The `runtimeHome` property in the JSS configuration specifies the root directory for JSS runtime searches.
 // If not specified, the system default is used, located at: `/work/modulename`.
 {
-	entryPoint : {
-		plugins:[
-		],
-		activators : [
-		]
-	},
-	assemblyInfo : {
-		assemblyTitle : "ProCoding-Chip2",
-		assemblyIcon : "favicon.ico",
-		assemblyResource:"site=/site;http.root=$(site)/web;http.jss=$(site)/jss/http;ws.jss=$(site)/jss/ws",
-		assemblyDescription : "helloworld",
-		assemblyConfiguration : "",
-		assemblyCompany : "cj工作室",
-		assemblyProduct : "cj.examples.procoding.ecm.chip2",
-		assemblyCopyright : "Copyright   2011",
-		assemblyTrademark : "",
-		assemblyCulture : "",
-		guid : "B769018D-D5A0-4174-A87F-F2D8A89EAB7D",
-		assemblyVersion : "1.0.0.0",
-		assemblyFileVersion : "1.0.0.0"
-	},
-	global:{
-		default:"zh_CN",
-		desc:"如果系统环境要求各芯片采用的语言本芯片没有，则芯片可采用默认语言"
-		},
-	serviceContainer : {
-		name : "netContainer",
-		switchFilter:"off",
-		monitor: '',
-		jss:[{
-			module:"chipJSS",
-			package:"cj.examples.procoding.ecm.chip2.jss",
-			unzip:"true",
-			searchMode:"link",
-			extName:".jss.js"
-		}],
-		scans : [{
-					package : "cj.examples.procoding.ecm.chip2",
-					extName : ".class|.json|.xml",
-					exoterical:"true"
-				}]
-
-	}
+  entryPoint: {
+    plugins: [
+    ],
+    activators: [
+    ]
+  },
+  assemblyInfo: {
+    assemblyTitle: "ProCoding-Chip2",
+    assemblyIcon: "favicon.ico",
+    assemblyResource: "site=/site;http.root=$(site)/web;http.jss=$(site)/jss/http;ws.jss=$(site)/jss/ws",
+    assemblyDescription: "helloworld",
+    assemblyConfiguration: "",
+    assemblyCompany: "cj工作室",
+    assemblyProduct: "cj.examples.procoding.ecm.chip2",
+    assemblyCopyright: "Copyright   2011",
+    assemblyTrademark: "",
+    assemblyCulture: "",
+    guid: "B769018D-D5A0-4174-A87F-F2D8A89EAB7D",
+    assemblyVersion: "1.0.0.0",
+    assemblyFileVersion: "1.0.0.0"
+  },
+  global: {
+    default: "zh_CN",
+    desc: "如果系统环境要求各芯片采用的语言本芯片没有，则芯片可采用默认语言"
+  },
+  serviceContainer: {
+    name: "netContainer",
+    switchFilter: "off",
+    monitor: '',
+    jss: [
+      {
+        module: "chipJSS",
+        package: "cj.examples.procoding.ecm.chip2.jss",
+        unzip: "true",
+        searchMode: "link",
+        extName: ".jss.js"
+      }
+    ],
+    scans: [
+      {
+        package: "cj.examples.procoding.ecm.chip2",
+        extName: ".class|.json|.xml",
+        exoterical: "true"
+      },
+      {
+        package: "cj.examples.procoding.ecm.servicepack",
+        extName: ".class|.json|.xml",
+        exoterical: "true"
+      }
+    ]
+  }
 }

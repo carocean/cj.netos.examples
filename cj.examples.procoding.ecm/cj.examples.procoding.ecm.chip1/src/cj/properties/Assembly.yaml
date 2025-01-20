@@ -15,6 +15,10 @@ assemblyInfo:
   assemblyDeveloperHome:
 entryPoint:
   plugins:
+    - name: myPlugin
+      class: cj.examples.procoding.ecm.chip1.plugin.MyPlugin
+      parameters:
+        name: Andrew
   activators:
     - name: chipActivator
       class: cj.examples.procoding.ecm.chip1.ChipActivator

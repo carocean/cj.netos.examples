@@ -58,7 +58,7 @@ print('module_pack:' + imports.module_package);
 print('module_unzip:' + imports.module_unzip);
 print('module_type:' + imports.module_type);
 print('head jss scope:' + imports.head.jss.scope);
-print('head shit name:' + imports.head.anyObject.name);
+print('head anyObject name:' + imports.head.anyObject.name);
 print('location:' + imports.locaction);
 print('source:' + imports.source);
 print('selectKey1:' + imports.selectKey1);
@@ -71,6 +71,6 @@ print(info.version);
 print(info.getProperty('home.dir'));
 print('-----------------end.')
 exports.doFilter = function (proxy, method, args) {
-    print('-------++++++这是jss中拦截java服务的方法：' + method);
-    return method.invoke(proxy, args[0], args[1]);
+    print('-------This is the method in JSS that intercepts the Java service: ' + method);
+    return  method.invoke(proxy, args);
 }
