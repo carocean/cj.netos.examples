@@ -8,6 +8,15 @@ import org.junit.Test;
 
 import java.io.File;
 
+/*
+ * Explore how ECM framework enables seamless collaboration between Java and JSS,
+ * including injecting JSS services into Java services, referencing Java services in JSS,
+ * and intercepting Java methods using JSS.
+ *
+ * Additionally, experience the elegant structure of JSS, which surpasses even Node.js in design.
+ * Unlike Node.js, when a JSS service in Java encounters an error, the process does not crash;
+ * it simply outputs the exception, behaving like any other Java exception.
+ */
 public class TestJssService {
     static String chip1JarFile;
     static String chip2JarFile;

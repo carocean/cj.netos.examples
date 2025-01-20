@@ -4,6 +4,8 @@
  *
  * Description: Demonstrates invoking another JSS service within a JSS service,
  * specifically calling the service named $.cj.jss.chipJSS.jssService2.
+ * This JSS also implements the Java interface `cj.examples.procoding.ecm.chip1.IJssService`,
+ * allowing this service to be used in Java through the `IJssService` interface.
  * <![jss:{
 		scope:'runtime',
 		extends:'cj.examples.procoding.ecm.chip1.IJssService',

@@ -4,6 +4,10 @@ import cj.studio.ecm.CJSystem;
 import cj.studio.ecm.annotation.CjService;
 import cj.studio.ecm.bridge.IAspect;
 import cj.studio.ecm.bridge.ICutpoint;
+/*
+ * Declares an aspect that adds logging before and after method calls
+ * in the services that use this aspect.
+ */
 @CjService(name = "yoursAspect")
 public class YoursAspect implements IAspect {
     @Override

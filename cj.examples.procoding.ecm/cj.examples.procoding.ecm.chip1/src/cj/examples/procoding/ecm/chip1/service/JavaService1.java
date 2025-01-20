@@ -9,6 +9,9 @@ import cj.studio.ecm.annotation.CjServiceRef;
  */
 @CjService(name = "javaService1", isExoteric = true)
 public class JavaService1 {
+    /*
+     * The JSS can be referenced either by name or by type.
+     */
     //or @CjServiceRef(refByName="$.cj.jss.chipJSS.jssService")
     @CjServiceRef
     IJssService jssService;

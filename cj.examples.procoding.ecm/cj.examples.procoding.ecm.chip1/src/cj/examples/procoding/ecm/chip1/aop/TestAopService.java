@@ -7,9 +7,16 @@ import cj.studio.ecm.bridge.UseBridgeMode;
 
 @CjService(name = "testAopService",isExoteric = true)
 public class TestAopService {
+    /*
+     * Directly injects the service `simpleAOPService`, which contains aspects.
+     * The referenced service applies all the aspects it has declared.
+     */
     @CjServiceRef(refByName = "simpleAOPService")
     ISimpleService simpleAOPService;
-
+    /*
+     * @CjJoinpoint is used to specify private aspects referenced here.
+     * It allows modifying the target service's aspect set by adding (+) or removing (-) aspects as needed.
+     */
     @CjJoinpoint(aspects = "-yoursAspect")
     @CjServiceRef(refByName = "simpleAOPService", useBridge = UseBridgeMode.auto)
     ISimpleService simpleAOPService2;
