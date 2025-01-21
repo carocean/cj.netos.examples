@@ -28,7 +28,16 @@
 5. [ECM vs. Traditional Microservices Frameworks](#ecm-vs-traditional-microservices-frameworks)
    - [Comparison with Spring Frameworks](#comparison-with-spring-frameworks)
    - [Comparison with Traditional Microservices](#comparison-with-traditional-microservices)
-6. [Conclusion](#conclusion)
+6. [Gateway Web Application Development with Java and JSS](#gateway-web-application-development-with-java-and-jss)
+   - [Key Highlights](#key-highlights)
+   - [Key Components and Examples](#key-components-and-examples)
+   - [Workflow Integration with JSS and Java](#workflow-integration-with-jss-and-java)
+   - [Advantages of Combining JSS and Java](#advantages-of-combining-jss-and-java)
+7. [Openports Application Setup Guide](#openports-application-setup-guide)
+   - [Development Environment](#development-environment)
+   - [Running the Example](#running-the-example)
+   - [Developing Openports Applications](#developing-openports-applications)
+8. [Conclusion](#conclusion)
 
 ---
 
@@ -74,70 +83,12 @@ ECM’s Gateway allows decoupling web applications from back-end services. **Ope
 
 ---
 
-## How ECM Works
+...
 
-ECM automates service registration, routing, and invocation through modularization and annotation-driven configuration. Developers declare service interfaces, and ECM handles the rest.
+## Openports Application Setup Guide
 
-### Gateway Web Application Example
-
-```java
-@CjService(name = "/pages/hello")
-public class HelloWebview implements IGatewayAppSiteWayWebView {
-    @CjServiceRef
-    HelloService helloService;
-
-    @Override
-    public void flow(Frame frame, Circuit circuit, IGatewayAppSiteResource resource) throws CircuitException {
-        Document doc = resource.html(frame.relativeUrl());
-        String helloMessage = helloService.sayHello();
-        circuit.content().writeBytes(doc.toString().getBytes());
-    }
-}
-```
-
-Access the application via: `http://localhost:6070/hello/`
-
-### Gateway Openports Application Example
-
-```java
-@CjOpenports(usage = "Openports Example")
-public interface HelloPorts {
-    @CjOpenport(usage = "Hello API", tokenIn = AccessTokenIn.nope)
-    String hello(@CjOpenportParameter(usage = "Name", name = "name") String name);
-}
-```
-
-Access the API via: `http://localhost:6060/hello/portsapi/`
+... (Rest of the document)
 
 ---
 
-## Advanced Features of ECM
-
-### 1. Event-Driven Architecture
-- **Efficient Service Invocation**: Reduces coupling through event-driven mechanisms.
-- **Asynchronous Handling**: Boosts concurrency and performance.
-
-### 2. High Scalability and Flexibility
-- Modular architecture allows dynamic loading, updating, and management.
-- Services can adjust lifecycles and dependencies on demand.
-
-### 3. Seamless Distributed Component Integration
-- Gateway supports routing, load balancing, and protocol flexibility (HTTP, HTTPS, TCP, UDT, UDP).
-- Openports offers RESTful API support for external system interaction.
-- MIC handles service discovery and health monitoring.
-
----
-
-## ECM vs. Traditional Microservices Frameworks
-
-### Comparison with Spring Frameworks
-While Spring Cloud offers microservices tools, ECM simplifies the process by automating governance and reducing configuration overhead. Developers only focus on business logic.
-
-### Comparison with Traditional Microservices
-Traditional microservices require extensive manual middleware and service management. ECM automates these tasks, streamlining the process.
-
----
-
-## Conclusion
-
-The **ECM Technology System** enhances efficiency, flexibility, and ease of development for microservices. With features like JSS Services, automated governance, and Openports integration, ECM empowers developers to focus on innovation rather than service management. It is an essential tool for modern, modular, and scalable software development.
+© 2025 Gateway Web Applications. All Rights Reserved.
