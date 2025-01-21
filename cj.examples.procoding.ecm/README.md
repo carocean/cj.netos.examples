@@ -1,295 +1,164 @@
 
-## ECM Framework Development Manual
+# ECM Framework Developer's Manual
 
-### Introduction
-This manual provides a comprehensive guide to the ECM framework, covering its concept, advanced features, and detailed configuration and development practices. The document includes practical examples, key API explanations, and a step-by-step approach to leveraging the framework in modular and scalable projects.
+## Table of Contents
 
----
+1. [Introduction](#introduction)
+2. [Core Principles](#core-principles)
+3. [Technical Features and Advantages](#technical-features-and-advantages)
+   - 3.1 [Dynamic Module Loading and Unloading](#dynamic-module-loading-and-unloading)
+   - 3.2 [Multi-language Support: Java and JSS](#multi-language-support-java-and-jss)
+   - 3.3 [Open Service Interfaces and Cross-Module Collaboration](#open-service-interfaces-and-cross-module-collaboration)
+   - 3.4 [Service Container and Plugin Extension](#service-container-and-plugin-extension)
+4. [Detailed Code Analysis](#detailed-code-analysis)
+   - 4.1 [Seamless Java-to-JSS Integration](#seamless-java-to-jss-integration)
+   - 4.2 [Dynamic Dependency Injection and Service Management](#dynamic-dependency-injection-and-service-management)
+   - 4.3 [Module Lifecycle Management](#module-lifecycle-management)
+   - 4.4 [Plugins and Extension Mechanisms](#plugins-and-extension-mechanisms)
+5. [Practical Scenarios and Best Practices](#practical-scenarios-and-best-practices)
+   - 5.1 [Dynamic Business Logic Processing](#dynamic-business-logic-processing)
+   - 5.2 [Cross-Module Dependency Management](#cross-module-dependency-management)
+   - 5.3 [Rapid Prototyping and Validation](#rapid-prototyping-and-validation)
+6. [Conclusion](#conclusion)
 
-### Table of Contents
-1. [Overview](#overview)
-2. [Advanced Features](#advanced-features)
-3. [Configuration](#configuration)
-4. [Key APIs](#key-apis)
-5. [Examples and Implementation](#examples-and-implementation)
-6. [Service Definition JSON Structure](#service-definition-json-structure)
-7. [Service Definition XML Structure](#service-definition-xml-structure)
+## Introduction
 
----
+In modern software development, modularity, dynamicity, and multi-language support are core requirements. The ECM framework (Electronic Chip Model) provides a robust toolset to build efficient and flexible systems through its unique design principles and technical implementations. Whether managing dynamic modules, integrating multi-language support, or handling cross-module dependencies, ECM exhibits unparalleled technical advantages.
 
-### Overview
-
-The ECM (Enterprise Component Management) framework is a modular platform designed to support dynamic service discovery, cross-module integration, and a lightweight application structure. By enabling seamless interactions between components, ECM ensures flexibility, scalability, and maintainability in enterprise applications.
-
-#### Key Benefits
-- Modular Design: Separate concerns into distinct modules.
-- Dynamic Service Discovery: Automatically locate and inject dependencies.
-- Integration with JSS: Support for JavaScript Services (JSS) alongside Java.
-- Lightweight Footprint: Optimized for enterprise-grade performance.
-
----
-
-### Advanced Features
-
-#### Comparison with Spring Framework
-1. **Dynamic Modules**: Unlike Spring, ECM focuses on runtime assembly management, enabling dynamic loading and unloading of components.
-2. **Service Discovery**: ECM’s external service referencing simplifies cross-module dependencies.
-3. **JSS Support**: ECM provides a unique mechanism to integrate JavaScript services natively within Java applications, unlike Spring's focus on Java-only services.
+This manual is designed to guide you through the core features and practical applications of the ECM framework, helping you quickly master its capabilities for efficient development.
 
 ---
 
-### Configuration
+## Core Principles
 
-#### Example `assembly.yaml`
-```yaml
-assemblyInfo:
-  assemblyTitle: ProCoding-Chip1
-  assemblyResource:
-  assemblyDescription: Produced by CJ Studio, manufactured by the LNS platform
-  assemblyConfiguration:
-  assemblyCompany: CJ Studio
-  assemblyProduct: cj.examples.procoding.ecm.chip1
-  assemblyCopyright: Copyright 2011
-  assemblyTrademark:
-  assemblyCulture:
-  guid: 94374B43-0153-450B-8B9A-D1550F3E245E
-  assemblyVersion: 1.0.0.0
-  assemblyFileVersion: 1.0.0.0
-  assemblyIcon:
-  assemblyDeveloperHome:
-entryPoint:
-  plugins:
-    - name: myPlugin
-      class: cj.examples.procoding.ecm.chip1.plugin.MyPlugin
-      parameters:
-        name: Andrew
-  activators:
-    - name: chipActivator
-      class: cj.examples.procoding.ecm.chip1.ChipActivator
-      parameters:
-        name: Andrew
-        age: "49"
-global:
-  default: zh_CN
-  desc: If the system environment requires a language not supported by this chip, the chip can use the default language
-serviceContainer:
-  name: netContainer
-  switchFilter: on
-  monitors: cj.examples.procoding.ecm.chip1.ServiceContainerMonitor
-  jss:
-    - module: chipJSS
-      package: cj.examples.procoding.ecm.chip1.jss
-      unzip: true
-      searchMode: link
-      extName: .jss.js
-  scans:
-    - package: cj.examples.procoding.ecm.chip1.service
-      extName: .class|.json|.xml
-      exoterical: true
-    - package: cj.examples.procoding.ecm.chip1.aop
-      extName: .class|.json|.xml
-      exoterical: true
-    - package: cj.examples.procoding.ecm.chip1.extension
-      extName: .class|.json|.xml
-      exoterical: true
+1. **Electronic Chip Model**: The system is divided into independent functional modules (chips) to achieve low coupling and high reusability.
+2. **Connection-Oriented Programming**: Emphasizes dynamic connections between modules, reducing the complexity of static dependencies.
+3. **Dynamicity**: Supports runtime module loading, service discovery, and dependency injection to adapt to changing business requirements.
+
+---
+
+## Technical Features and Advantages
+
+### 3.1 Dynamic Module Loading and Unloading
+
+The ECM framework allows developers to dynamically load and unload modules at runtime without restarting the system.
+
+**Code Example: Dynamic Module Loading**
+```java
+IAssembly assembly = Assembly.loadAssembly("path/to/module.jar");
+assembly.start();
+System.out.println("Module loaded successfully!");
+assembly.stop();
 ```
 
-#### Key Configurations
-- **Assembly Information**: Metadata about the module.
-- **Entry Point**: Defines plugins and activators for module initialization.
-- **Global Settings**: Configures defaults such as language and description.
-- **Service Container**: Manages scans, filters, and JSS integration.
+**Advantages**:
+- Supports hot updates, reducing downtime.
+- Strong module isolation for easy testing and maintenance.
 
 ---
 
-### Key APIs
+### 3.2 Multi-language Support: Java and JSS
 
-#### 1. `@CjService`
-Registers a class as a service in the ECM container.
+JSS (JavaScript Service) enables developers to seamlessly use JavaScript to define and integrate services into Java projects.
 
-#### 2. `@CjServiceRef`
-Injects a dependency into a service by name or type.
-
-#### 3. `@CjExotericalType`
-Defines a type that can be implemented across assemblies.
-
-#### 4. `Assembly.loadAssembly(String path)`
-Loads an assembly dynamically at runtime.
-
----
-
-### Examples and Implementation
-
-#### Example: Service Integration
-**Java Code:**
+**Java Call to JSS Service (Minimal Example)**
 ```java
-@CjService(name = "simpleService1", isExoteric = true)
-public class SimpleService1 {
-    @CjServiceRef(refByName = "extensionService")
-    Object extensionService;
+@CjService(name = "javaService1", isExoteric = true)
+public class JavaService1 {
+    @CjServiceRef
+    IJssService jssService;
+
+    public String sayHello(String name) {
+        return jssService.sayHello(name);
+    }
 }
 ```
 
-**Explanation:**
-- Declares `SimpleService1` as an open service.
-- Dynamically injects `extensionService` from another module.
-
-#### Example: JSS Integration
-**JSS Code:**
+**JSS Service Example**
 ```javascript
-exports.sayHello = function (name) {
-    return `Hello ${name}!`;
+/* <![jss:{ scope:'runtime', extends:'', isStronglyJss:true }]>
+ */
+exports.sayHello = function(name) {
+    return `Hello, ${name}!`;
 };
 ```
 
-**Explanation:**
-- Defines a JSS function that can be invoked from Java.
-- Enables seamless Java and JavaScript collaboration.
+**Advantages**:
+- Simplified service injection with `@CjServiceRef`.
+- JSS services can directly implement Java interfaces, ensuring type safety.
+- No extra call logic needed, improving development efficiency.
 
-#### Example: External Service Provider
-**Java Code:**
+---
+
+### 3.3 Open Service Interfaces and Cross-Module Collaboration
+
+The external type mechanism (`@CjExotericalType`) allows modules to share interfaces and achieve dynamic extension.
+
+**External Type Definition Example**
 ```java
-package cj.examples.procoding.ecm.servicepack;
-
-import cj.studio.ecm.annotation.CjService;
-/**
- * Demonstrates the mechanism of an external service provider package.
- * Users can place it under the `cj/refembeds` directory of their project and use it
- * just like referencing services from the local container.
- *
- * Note:
- * - The assembly using this package must add the package path (`cj.examples.procoding.ecm.servicepack`)
- *   to the service container's search path configuration in its assembly context.
- */
-@CjService(name = "servicepack.myservice")
-public class MyServicePack {
+@CjExotericalType(typeName = "sharedType")
+public interface SharedType {
+    String process(String data);
 }
 ```
 
-**Explanation:**
-- Declares `MyServicePack` as a service in an external provider package.
-- Ensures the service can be dynamically injected into other assemblies by adding the package path to the container's scans.
-
-**Usage:**
+**Module B: Implementing External Type**
 ```java
-@CjServiceRef(refByName = "servicepack.myservice")
-MyServicePack myServicePack;
-```
-
-**Configuration:**
-In the `assembly.yaml` or `assembly.json` file:
-```yaml
-serviceContainer:
-  scans:
-    - package: "cj.examples.procoding.ecm.servicepack"
-      extName: ".class|.json|.xml"
-      exoterical: "true"
-```
-
----
-
-### Service Definition JSON Structure
-
-#### Top-Level Structure
-```json
-{
-  "serviceId": "string",
-  "class": "fully.qualified.ClassName",
-  "scope": "singleton|prototype",
-  "constructor": "constructorName",
-  "description": "string",
-  "isExoteric": true,
-  "properties": [
-    {
-      "name": "propertyName",
-      "value": "propertyValue",
-      "parser": "parserType",
-      "refByName": "serviceName",
-      "refByType": "fully.qualified.ClassName",
-      "refByMethod": "methodName",
-      "refByBridge": {
-        "useBridge": "normal|forbidden",
-        "joinpoint": {
-          "aspects": "aspectName"
-        }
-      },
-      "invertInjection": true,
-      "serviceSite": true
+@CjService(name = "sharedService", isExoteric = true)
+public class SharedService implements SharedType {
+    @Override
+    public String process(String data) {
+        return "Processed: " + data;
     }
-  ],
-  "methods": [
-    {
-      "alias": "methodAlias",
-      "bind": "methodName",
-      "callMode": "both|async|sync",
-      "argTypes": "paramType1,paramType2",
-      "args": [
-        {
-          "value": "literalValue",
-          "ref": "serviceId"
-        }
-      ],
-      "result": {
-        "byDefinitionId": "serviceId",
-        "byDefinitionType": "fully.qualified.ClassName"
-      }
-    }
-  ],
-  "bridge": {
-    "aspects": "aspectName",
-    "isValid": true
-  }
 }
 ```
 
+**Advantages**:
+- Dynamic extension of module functions.
+- Improved reusability and collaboration efficiency between modules.
+
 ---
 
-### Service Definition XML Structure
+### 3.4 Service Container and Plugin Extension
 
-#### XML Structure
-```xml
-<service id="serviceId" class="fully.qualified.ClassName" scope="singleton|prototype" constructor="constructorName" isExoteric="true|false">
-    <!-- Service Properties -->
-    <property name="propertyName">
-        <!-- Value Injection -->
-        <value parser="parserType">propertyValue</value>
+The plugin mechanism allows developers to easily add functional modules to the ECM framework.
 
-        <!-- Reference Injection -->
-        <ref byName="serviceName" byType="fully.qualified.ClassName" byMethod="methodName" useBridge="normal|forbidden">
-            <!-- Bridge Joinpoint -->
-            <joinpoint aspects="aspectName"/>
-        </ref>
-
-        <!-- Reverse Injection -->
-        <invertInjection isForce="true|false"/>
-
-        <!-- Service Site Injection -->
-        <serviceSite/>
-    </property>
-
-    <!-- Service Methods -->
-    <method alias="methodAlias" bind="methodName" callMode="both|sync|async" argTypes="type1,type2">
-        <!-- Method Arguments -->
-        <arg ref="serviceId" value="argumentValue"/>
-        
-        <!-- Method Result -->
-        <result byDefinitionId="serviceId" byDefinitionType="fully.qualified.ClassName"/>
-    </method>
-
-    <!-- Bridge Configuration -->
-    <bridge aspects="aspectName" isValid="true"/>
-</service>
+**Plugin Example**
+```java
+@CjService(name = "myPlugin")
+public class MyPlugin implements IChipPlugin {
+    @Override
+    public Object getService(String serviceId) {
+        if ("textService".equals(serviceId)) {
+            return "Plugin Text Service";
+        }
+        return null;
+    }
+}
 ```
 
----
-
-### Best Practices
-1. **Modular Design**: Keep modules small and focused.
-2. **Dynamic Loading**: Leverage ECM’s runtime assembly management.
-3. **Service Discovery**: Use `@CjServiceRef` to minimize hardcoded dependencies.
-4. **Cross-Language Integration**: Utilize JSS for tasks requiring scripting flexibility.
+**Advantages**:
+- Plugin-based design facilitates functional extensions.
+- Supports quick integration with external libraries and tools.
 
 ---
 
-### Conclusion
-The ECM framework provides a robust platform for building modular, scalable, and dynamic enterprise applications. By following the principles and examples outlined in this manual, developers can maximize productivity and maintainability.
+## Practical Scenarios and Best Practices
+
+### 5.1 Dynamic Business Logic Processing
+
+Use JSS services to quickly implement dynamic business rules, reducing development and testing costs.
+
+### 5.2 Cross-Module Dependency Management
+
+Leverage external types and dependency injection mechanisms for efficient module collaboration.
+
+### 5.3 Rapid Prototyping and Validation
+
+Combine dynamic module loading with JSS support to rapidly build MVPs (Minimum Viable Products).
+
+---
+
+## Conclusion
+
+The ECM framework redefines enterprise application development through its modularity, dynamic capabilities, multi-language support, and plugin-based design. Whether building complex distributed systems or developing innovative products, ECM offers an exceptional solution.
