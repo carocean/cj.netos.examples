@@ -5,6 +5,9 @@
 - [ECM Framework Documentation](https://github.com/carocean/cj.netos.examples/blob/main/cj.netos.examples.helloworld.ecm/README.md)
 - [Gateway Web Application Documentation](https://github.com/carocean/cj.netos.examples/blob/main/cj.netos.examples.helloworld.website/README.md)
 - [Openports Application Documentation](https://github.com/carocean/cj.netos.examples/blob/main/README.md)
+- [ECM Framework Developer's Manual](https://github.com/carocean/cj.netos.examples/blob/main/cj.examples.procoding.ecm/README.md)
+- [SON Data Structure for Service Definition](https://github.com/carocean/cj.netos.examples/blob/main/cj.examples.procoding.ecm/ServiceDefinition_JSON_Structure.md)
+- [XML Data Structure for Service Definition](https://github.com/carocean/cj.netos.examples/blob/main/cj.examples.procoding.ecm/ServiceDefinition_XML_Structure.md)
 
 ## Table of Contents
 1. [Introduction](#introduction)
