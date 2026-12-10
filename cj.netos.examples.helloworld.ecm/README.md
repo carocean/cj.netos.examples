@@ -219,3 +219,10 @@ public class HelloService implements IHello {
 ECM offers developers a powerful and straightforward way to build distributed systems. Its modular architecture, cross-language capabilities, and dynamic service injection make it highly versatile. Gateway provides distributed routing and protocol support (HTTP, HTTPS, TCP, UDT, UDP), while OpenPorts facilitates external interaction via RESTful APIs. MIC ensures reliable module registration and health monitoring. ECM is ideal for high-performance, modular distributed systems requiring dynamic loading and flexibility.
 
 ---
+
+
+### Verify the staged ECM runtime chip
+
+See the [local build and publish guide](../docs/LOCAL-BUILD-AND-PUBLISH.md)
+for the Gradle 6.9.4 and Java 8 smoke test. The starter verifies the staged
+chip digest before loading Java and JSS services.
