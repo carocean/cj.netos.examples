@@ -1,4 +1,28 @@
 //常规用法：http://leon-wood.iteye.com/blog/1708644
+// Remote publication is separate from dependency resolution and normal builds.
+def deliveryUrl = System.getenv('ECM_EXAMPLES_PUBLISH_URL')
+def deliveryUser = System.getenv('ECM_EXAMPLES_PUBLISH_USER')
+def deliverySecret = System.getenv('ECM_EXAMPLES_PUBLISH_PASSWORD')
+def canPublish = [deliveryUrl, deliveryUser, deliverySecret].every { it?.trim() }
+def validDeliveryDestination = false
+if (canPublish) {
+    try {
+        def destination = new URI(deliveryUrl)
+        validDeliveryDestination = destination.scheme == 'https' &&
+            destination.host && !destination.userInfo &&
+            !destination.query && !destination.fragment
+    } catch (Exception ignored) {
+        // Do not include the supplied URL in diagnostics.
+    }
+}
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.name == 'uploadArchives' } &&
+        !validDeliveryDestination) {
+        throw new GradleException(
+            'Remote publication requires a separate HTTPS URL and injected deployment credentials.')
+    }
+}
+
 subprojects {
     apply plugin: 'java'
     apply plugin: 'eclipse'
@@ -80,10 +104,11 @@ subprojects {
 						}
 					}
 				}
-
-				repository(url: engineer_nexus){
-					authentication(userName:"deployment",password:"deployment123")
-				}
+                if (validDeliveryDestination) {
+                    repository(url: deliveryUrl) {
+                        authentication(userName: deliveryUser, password: deliverySecret)
+                    }
+                }
 			}
 		}
 	}

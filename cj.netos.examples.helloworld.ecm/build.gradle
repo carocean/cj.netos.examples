@@ -19,12 +19,13 @@ sourceSets {
 dependencies {
 }
 
- task releaseToOutputs(type: Copy) {
- dependsOn "build"
- from 'build/libs/'
- into '../cj.netos.examples.helloworld.ecm.starter/outputs'
- include '**/*.jar'
- }
- task release(type:Copy){
-  dependsOn "releaseToOutputs"
- }
+// Ship only the runtime archive from this build, not incidental output JARs.
+tasks.register('releaseToOutputs', Copy) {
+    dependsOn 'build'
+    from(tasks.named('jar'))
+    into(project.findProperty('helloStage') ? file(project.property('helloStage')) :
+        file('../cj.netos.examples.helloworld.ecm.starter/outputs'))
+}
+tasks.register('release') {
+    dependsOn 'releaseToOutputs'
+}

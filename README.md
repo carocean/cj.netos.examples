@@ -2,6 +2,7 @@
 # ECM Technology System Overview
 
 ## Quick Navigation
+- [Offline Java-to-JSS Hello World (v1.0.1)](cj.netos.examples.helloworld.ecm/README.md#offline-java-to-jss-smoke-test-v101)
 - [ECM Framework Documentation](https://github.com/carocean/cj.netos.examples/blob/main/cj.netos.examples.helloworld.ecm/README.md)
 - [Gateway Web Application Documentation](https://github.com/carocean/cj.netos.examples/blob/main/cj.netos.examples.helloworld.website/README.md)
 - [Openports Application Documentation](https://github.com/carocean/cj.netos.examples/blob/main/README.md)
@@ -43,7 +44,7 @@
 
 ## Introduction
 
-With the increasing complexity of traditional microservices frameworks, the **ECM (Event-Connection Model)** technology system provides a streamlined and efficient approach to developing, managing, and scaling microservices. ECM simplifies service governance, reduces configuration complexity, and supports modular, dynamic expansion, making it ideal for modern software development.
+With the increasing complexity of traditional microservices frameworks, the **ECM (Electronic Chip Model)** technology system provides a streamlined and efficient approach to developing, managing, and scaling microservices. ECM simplifies service governance, reduces configuration complexity, and supports modular, dynamic expansion, making it ideal for modern software development.
 
 ---
 
@@ -276,3 +277,8 @@ public class HelloworldPorts implements IHelloworldPorts {
 
 ```
 
+
+
+[Local build and explicit publication configuration](docs/LOCAL-BUILD-AND-PUBLISH.md)
+
+[Version history](CHANGELOG.md)

@@ -6,7 +6,7 @@ import cj.studio.ecm.annotation.CjServiceRef;
 
 @CjService(name = "helloService",isExoteric = true)
 public class HelloService implements IHello {
-    @CjServiceRef(refByName = "$.cj.jss.helloJss.helloJssService")
+    @CjServiceRef(refByName = "$.cj.jss.helloJss.HelloJssService")
     IHello jssService;
 
     @Override
